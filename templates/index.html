@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block content %}
+<div class="people">
+  {% for p in people %}
+  <div class="card">
+    <h2>{{ p.name }}</h2>
+
+    {% for prayer in prayers %}
+    <div class="row">
+      <span class="prayer-name">{{ prayer }}</span>
+
+      <form method="POST" action="/update" class="add-form">
+        <input type="hidden" name="person_id" value="{{ p.id }}" />
+        <input type="hidden" name="prayer" value="{{ prayer }}" />
+        <input type="number" name="amount" value="1" />
+        <button>Add</button>
+      </form>
+
+      <strong class="counter">{{ p.counters[prayer] }}</strong>
+
+      <div class="bar">
+        <div
+          class="fill"
+          style="width: {{ (p.counters[prayer] / p.goals[prayer] * 100) if p.goals[prayer] else 0 }}%"
+        ></div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="week-calendar">
+      <button class="arrow left">◀</button>
+      <div class="week-label"></div>
+      <div class="week" data-person="{{ p.id }}" data-week="0"></div>
+      <button class="arrow right">▶</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
